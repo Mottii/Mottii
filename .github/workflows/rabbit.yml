@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: refresh-rabbit-graph
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -24,6 +28,7 @@ jobs:
         run: python3 generate_rabbit.py
         env:
           GH_USERNAME: Mottii
+          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
 
       - name: Commit if the graph changed
         run: |
